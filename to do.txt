@@ -1,0 +1,11 @@
+
+To fix later in the report (not in the model): 14/12/2026
+
+It predicts who is satisfied, but a business would want to find who is likely to be unhappy.
+"Investigate Personal Travel" isn't an action, as an airline can't simply change why people fly.
+Online boarding and wifi are good pilot ideas, but their +5.8 points are associations, not proven effects.
+The segment page shows Class, though your setting is Type of Travel.
+The score chart appears to draw the raw-score threshold over calibrated probabilities.
+The "developed on this dataset" caveat is fixed text.
+
+You don't need to run card fraud now. With telco and flight, you can honestly say the pipeline has run cleanly on two different datasets, not yet that it works on any dataset. Fraud is a good third test later, because it's so imbalanced.

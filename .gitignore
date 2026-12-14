@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Data and model files: never commit these
+*.csv
+*.xlsx
+*.parquet
+*.zip
+*.pkl
+*.npz
+data/
+
+# Outputs
+artifacts*/
+outputs/
+report.pdf
+
+# Secrets and editor files
+.env
+.streamlit/secrets.toml
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
