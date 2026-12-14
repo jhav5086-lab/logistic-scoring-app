@@ -450,7 +450,15 @@ def make_preprocessor():
 class KeepCols(BaseEstimator, TransformerMixin):
     def __init__(self, cols=None): self.cols = cols
     def fit(self, X, y=None): return self
-    def transform(self, X): return X if self.cols is None else X[list(self.cols)]
+    def transform(self, X):
+        # A per-fold OneHotEncoder can produce a different set of "infrequent"
+        # dummy columns than the one `keepB` was computed from (min_frequency
+        # is relative to each fold's own rows), so selecting with X[cols] can
+        # KeyError on a column this fold's encoder never created. reindex
+        # treats a missing dummy as "0 occurrences of that category here",
+        # which is correct, and matches the same pattern already used for
+        # scoring new data (see TRAIN_X_COLUMNS reindex below).
+        return X if self.cols is None else X.reindex(columns=list(self.cols), fill_value=0)
 
 class PriorShiftLR(BaseEstimator):
     def __init__(self, pipe=None, shift=False): self.pipe = pipe; self.shift = shift
